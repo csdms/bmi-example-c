@@ -49,7 +49,7 @@ jobs:
         if: matrix.os == 'windows-latest'
         shell: pwsh
         run: |
-          & "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat" x86
+          & "C:\Program Files\Microsoft Visual Studio\18\Enterprise\Common7\Tools\VsDevCmd.bat" -arch=amd64
 
           cmake ${{ github.workspace }} -B ${{ env.BUILD_DIR }} `
             -DCMAKE_INSTALL_PREFIX:PATH=$env:CONDA_PREFIX\Library `
