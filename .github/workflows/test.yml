@@ -3,7 +3,7 @@ name: Build/Test
 on: [push, pull_request]
 
 env:
-  BUILD_DIR: ${{ github.workspace }}/build
+  BUILD_DIR: _build
 
 jobs:
   build-and-test:
