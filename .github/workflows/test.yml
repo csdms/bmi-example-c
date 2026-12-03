@@ -38,9 +38,6 @@ jobs:
             pkg-config
             bmi-c
 
-      - name: Make CMake build directory
-        run: cmake -E make_directory build
-
       - name: Configure CMake (Unix)
         if: matrix.os == 'ubuntu-latest' || matrix.os == 'macos-latest'
         run: |
