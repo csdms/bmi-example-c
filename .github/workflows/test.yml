@@ -2,12 +2,14 @@ name: Build/Test
 
 on: [push, pull_request]
 
+env:
+  BUILD_DIR: _build
+
 jobs:
   build-and-test:
 
     if:
-      github.event_name == 'push' || github.event.pull_request.head.repo.full_name !=
-      github.repository
+      github.event_name == 'push' || github.event.pull_request.head.repo.full_name != github.repository
 
     runs-on: ${{ matrix.os }}
 
@@ -21,9 +23,8 @@ jobs:
         build-type: [Release]
 
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: mamba-org/setup-micromamba@v1
+      - uses: actions/checkout@v7
+      - uses: mamba-org/setup-micromamba@v3
         with:
           micromamba-version: latest
           environment-name: testing
@@ -37,32 +38,25 @@ jobs:
             pkg-config
             bmi-c
 
-      - name: Make CMake build directory
-        run: cmake -E make_directory build
-
       - name: Configure CMake (Unix)
         if: matrix.os == 'ubuntu-latest' || matrix.os == 'macos-latest'
-        working-directory: ${{ github.workspace }}/build
         run: |
-          cmake ${{ github.workspace }} \
+          cmake $GITHUB_WORKSPACE -B ${{ env.BUILD_DIR }} \
             -DCMAKE_BUILD_TYPE=${{ matrix.build-type }} \
             -DCMAKE_INSTALL_PREFIX=$CONDA_PREFIX
 
       - name: Configure CMake (Windows)
         if: matrix.os == 'windows-latest'
-        working-directory: ${{ github.workspace }}\build
         shell: pwsh
         run: |
-          & "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat" x86
+          & "C:\Program Files\Microsoft Visual Studio\18\Enterprise\Common7\Tools\VsDevCmd.bat" -arch=amd64
 
-          cmake ${{ github.workspace }} `
+          cmake ${{ github.workspace }} -B ${{ env.BUILD_DIR }} `
             -DCMAKE_INSTALL_PREFIX:PATH=$env:CONDA_PREFIX\Library `
             -DCMAKE_BUILD_TYPE=${{ matrix.build-type }}
 
       - name: Build and install
-        working-directory: ${{ github.workspace }}/build
-        run: cmake --build . --target install --config ${{ matrix.build-type }}
+        run: cmake --build ${{ env.BUILD_DIR }} --target install --config ${{ matrix.build-type }}
 
       - name: Test
-        working-directory: ${{ github.workspace }}/build
-        run: ctest -C ${{ matrix.build-type }} --output-on-failure -VV
+        run: ctest --test-dir ${{ env.BUILD_DIR }} -C ${{ matrix.build-type }} --output-on-failure -VV
