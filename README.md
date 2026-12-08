@@ -4,7 +4,7 @@
 # bmi-example-c
 
 An example of implementing the
-[C bindings](https://github.com/csdms/bmi-c)
+[C mappings](https://github.com/csdms/bmi-c)
 for the CSDMS
 [Basic Model Interface](https://bmi.readthedocs.io) (BMI).
 
@@ -13,7 +13,7 @@ for the CSDMS
 
 This is an example of implementing a BMI for a simple model
 that solves the diffusion equation
-on a uniform rectangular plate
+on a uniform rectangular grid
 with Dirichlet boundary conditions.
 The model and its BMI are written in C.
 Tests of the BMI are provided.
@@ -21,10 +21,10 @@ Tests of the BMI are provided.
 This repository is organized with the following directories:
 
 <dl>
-    <dt>heat</dt>
-	<dd>Holds the model, the BMI for the model, and a sample main program</dd>
-	<dt>testing</dt>
-	<dd>Tests that cover the BMI of the model</dd>
+  <dt>heat</dt>
+    <dd>Holds the model, the BMI for the model, and a sample main program</dd>
+  <dt>testing</dt>
+    <dd>Tests that cover the BMI of the model</dd>
 </dl>
 
 ## Build/Install
@@ -35,7 +35,7 @@ This example can be built on Linux, macOS, and Windows.
 * A C compiler
 * CMake
 * pkg-config
-* The C BMI bindings. Follow the build and install directions
+* The C BMI mappings. Follow the build and install directions
   given in the
   [README](https://github.com/csdms/bmi-c/blob/master/README.md)
   in that repository. You can choose to install them from source or
@@ -43,17 +43,15 @@ This example can be built on Linux, macOS, and Windows.
 
 ### Linux and macOS
 
-To build and install this example from source with cmake,
+To build and install this example from source with CMake,
 using the current C BMI version, run
-
-    mkdir _build && cd _build
-    export PKG_CONFIG_PATH=<path-to-installation>  # optional: only needed for non-standard install location
-    cmake .. -DCMAKE_INSTALL_PREFIX=<path-to-installation>
-    make
-    make install
-
+```sh
+cmake -B _build --fresh
+cmake --build _build --config release
+cmake --install _build --config release --prefix <path-to-installation>
+```
 where `<path-to-installation>` is the base directory
-in which the C BMI bindings have been installed
+in which the C BMI mappings have been installed
 (`/usr/local` is the default).
 When installing into a conda environment,
 use the `$CONDA_PREFIX` environment variable.
@@ -63,28 +61,28 @@ The installation will look like
 
 ```bash
 .
-|-- bin
-|   |-- run_bmiheatc
-|   `-- run_heatc
-|-- include
-|   |-- bmi.h
-|   |-- heat.h
-|   `-- bmi_heat.h
-`-- lib
-    |-- libbmiheatc.dylib
-    |-- libheatc.dylib
-    `-- pkgconfig
-        |-- bmic.pc
-        |-- heatc.pc
-        `-- bmiheatc.pc
+├── bin
+│   ├── run_bmiheatc
+│   └── run_heatc
+├── include
+│   ├── bmi.h
+│   ├── bmi_heat.h
+│   └── heat.h
+└── lib
+    ├── libbmiheatc.dylib
+    ├── libheatc.dylib
+    └── pkgconfig
+        ├── bmic.pc
+        ├── bmiheatc.pc
+        └── heatc.pc
 
 4 directories, 10 files
 ```
 
-From the build directory,
-run unit tests on the sample implementation with
-
-    ctest
+Run unit tests on the sample implementation with
+```sh
+ctest -V --test-dir _build -C release
+```
 
 ### Windows
 
@@ -104,7 +102,7 @@ run the following in a [Developer Command Prompt](https://docs.microsoft.com/en-
 	  -DCMAKE_BUILD_TYPE=Release
 
 where `<path-to-installation>` is the base directory
-in which the C BMI bindings have been installed.
+in which the C BMI mappings have been installed.
 The default is `"C:\Program Files (x86)"`.
 Note that quotes and an absolute path are needed.
 When using a conda environment, use `"%CONDA_PREFIX%\Library"`.
