@@ -20,6 +20,7 @@ target_include_directories(${bmi_name} PUBLIC ${BMIC_INCLUDE_DIRS})
 
 add_executable(run_${model_name} main.c heat.c)
 add_executable(run_${bmi_name} bmi_main.c bmi_heat.c heat.c)
+target_link_libraries(run_${bmi_name} ${bmi_name})
 
 install(
   TARGETS run_${model_name} run_${bmi_name}
