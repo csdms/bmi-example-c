@@ -16,6 +16,7 @@ else()
   add_library(${model_name} SHARED heat.c)
   add_library(${bmi_name} SHARED bmi_heat.c heat.c)
 endif()
+target_include_directories(${bmi_name} PUBLIC ${BMIC_INCLUDE_DIRS})
 
 add_executable(run_${model_name} main.c heat.c)
 add_executable(run_${bmi_name} bmi_main.c bmi_heat.c heat.c)
