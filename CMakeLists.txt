@@ -25,7 +25,6 @@ pkg_check_modules(BMIC REQUIRED IMPORTED_TARGET bmic)
 list(APPEND CMAKE_MESSAGE_INDENT "  ")
 message(STATUS "Include directory: ${BMIC_INCLUDE_DIRS}")
 list(POP_BACK CMAKE_MESSAGE_INDENT)
-include_directories(${BMIC_INCLUDE_DIRS})
 
 add_subdirectory(heat)
 add_subdirectory(testing)
