@@ -22,7 +22,9 @@ endif()
 
 find_package(PkgConfig REQUIRED)
 pkg_check_modules(BMIC REQUIRED IMPORTED_TARGET bmic)
-message("--   bmic include dir - ${BMIC_INCLUDE_DIRS}")
+list(APPEND CMAKE_MESSAGE_INDENT "  ")
+message(STATUS "Include directory: ${BMIC_INCLUDE_DIRS}")
+list(POP_BACK CMAKE_MESSAGE_INDENT)
 include_directories(${BMIC_INCLUDE_DIRS})
 
 add_subdirectory(heat)
