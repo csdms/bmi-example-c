@@ -46,7 +46,7 @@ This example can be built on Linux, macOS, and Windows.
 To build and install this example from source with CMake,
 using the current C BMI version, run
 ```sh
-cmake -B _build --fresh  -DCMAKE_INSTALL_PREFIX=<path-to-installation> -DCMAKE_BUILD_TYPE=release
+cmake -B _build --fresh -DCMAKE_INSTALL_PREFIX=<path-to-installation> -DCMAKE_BUILD_TYPE=release
 cmake --build _build
 cmake --install _build --prefix <path-to-installation>
 ```
