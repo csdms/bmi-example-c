@@ -1,6 +1,6 @@
 # bmi-example-c
 
-cmake_minimum_required(VERSION 3.12)
+cmake_minimum_required(VERSION 3.16)
 project(bmi-example-c
   VERSION 2.0.3
   LANGUAGES C
